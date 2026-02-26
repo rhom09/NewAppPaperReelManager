@@ -12,6 +12,7 @@ interface AppContextType {
     deleteSupplier: (id: string) => void;
     addReceiving: (nf: Omit<NotaFiscal, 'id' | 'createdAt' | 'reelIds'>, reels: Omit<Reel, 'id' | 'createdAt' | 'supplierId' | 'nfId' | 'nfNumber' | 'uvpacId'>[]) => void;
     updateReelStatus: (id: string, status: Reel['status'], remainingMeters?: number) => void;
+    updateNotaFiscal: (id: string, updates: Partial<NotaFiscal>) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -96,7 +97,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
                 return r;
             })
         }));
-    }
+    };
+
+    const updateNotaFiscal = (id: string, updates: Partial<NotaFiscal>) => {
+        setData(prev => ({
+            ...prev,
+            notasFiscais: prev.notasFiscais.map(nf => nf.id === id ? { ...nf, ...updates } : nf)
+        }));
+    };
 
     return (
         <AppContext.Provider value={{
@@ -105,7 +113,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             updateSupplier,
             deleteSupplier,
             addReceiving,
-            updateReelStatus
+            updateReelStatus,
+            updateNotaFiscal
         }}>
             {children}
         </AppContext.Provider>

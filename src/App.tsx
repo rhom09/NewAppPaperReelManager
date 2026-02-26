@@ -5,6 +5,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { SuppliersPage } from './pages/SuppliersPage';
 import { ReceivingPage } from './pages/ReceivingPage';
 import { InventoryPage } from './pages/InventoryPage';
+import { NfHistoryPage } from './pages/NfHistoryPage';
 
 // Stub Pages
 
@@ -18,6 +19,7 @@ function App() {
             <Route path="/fornecedores" element={<SuppliersPage />} />
             <Route path="/recebimento" element={<ReceivingPage />} />
             <Route path="/estoque" element={<InventoryPage />} />
+            <Route path="/notas-fiscais" element={<NfHistoryPage />} />
           </Routes>
         </AppShell>
       </Router>

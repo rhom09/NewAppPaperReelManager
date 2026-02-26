@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, PlusCircle, Package, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Users, PlusCircle, Package, Menu, X, FileText } from 'lucide-react';
 import logoUrl from '../../assets/uvpack.jpg';
 
 export function Sidebar() {
@@ -13,6 +13,7 @@ export function Sidebar() {
         { to: '/fornecedores', icon: <Users size={20} />, label: 'Fornecedores' },
         { to: '/recebimento', icon: <PlusCircle size={20} />, label: 'Novo Lote' },
         { to: '/estoque', icon: <Package size={20} />, label: 'Estoque' },
+        { to: '/notas-fiscais', icon: <FileText size={20} />, label: 'Histórico NFs' },
     ];
 
     return (
